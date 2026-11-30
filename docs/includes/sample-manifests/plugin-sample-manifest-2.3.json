@@ -201,7 +201,7 @@
     {
       "type": "OpenApi",
       "auth": {
-        "type": "none"
+        "type": "None"
       },
       "run_for_functions": [
         "getListings",
@@ -214,6 +214,9 @@
     },
     {
       "type": "LocalPlugin",
+      "auth": {
+        "type": "None"
+      },
       "run_for_functions": [
         "FillColor"
       ],

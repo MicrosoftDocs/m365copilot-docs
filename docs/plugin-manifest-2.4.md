@@ -454,15 +454,14 @@ The OpenAPI specification object contains the following properties.
 
 ```json
 {
-  "runtimes":
-  [
-    {  
+  "runtimes": [
+    {
       "type": "OpenApi",
       "auth": {
         "type": "None"
       },
       "spec": {
-        "url": "https://example.org/api/openapi.yaml",  
+        "url": "https://example.org/api/openapi.yaml"
       }
     }
   ]

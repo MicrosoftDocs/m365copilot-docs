@@ -440,7 +440,7 @@ The OpenAPI specification object contains the following properties.
         "type": "None"
       },
       "spec": {
-        "url": "https://example.org/api/openapi.yaml",  
+        "url": "https://example.org/api/openapi.yaml"
       }
     }
   ]
