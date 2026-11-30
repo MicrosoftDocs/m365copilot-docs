@@ -29,7 +29,7 @@ A **Microsoft 365 Copilot plugin** is an installable package that can bring toge
 
 An **API plugin** or **MCP plugin** is an integration that provides actions to a declarative agent, such as a function or tool to close a support ticket. It uses an API or MCP plugin manifest, not the Microsoft 365 app manifest that describes the installable package.
 
-When a plugin package includes the agent, the API or MCP actions remain available through that agent. They don't become independently available capabilities of the package. For the manifest relationship and integration choices, see [Plugins and declarative agent actions](/plugins/plugins-overview#plugins-and-declarative-agent-actions).
+When a plugin package includes the agent, the API or MCP actions remain available through that agent. They don't become independently available capabilities of the package. For the manifest relationship and integration choices, see [Plugins and declarative agent actions](/plugins/overview#plugins-and-declarative-agent-actions).
 
 To add actions to an agent, follow [MCP and API plugins for declarative agents](/plugins/overview-plugins). For Copilot Studio, use the [tools and connectors supported by Copilot Studio](/microsoft-copilot-studio/advanced-connectors).
 

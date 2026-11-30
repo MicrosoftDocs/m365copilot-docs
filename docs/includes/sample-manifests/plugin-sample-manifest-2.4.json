@@ -1,6 +1,7 @@
 {
   "schema_version": "v2.4",
   "name_for_human": "Contoso Real Estate",
+  "namespace": "ContosoRealEstate",
   "description_for_human": "Find up-to-date, detailed real estate properties for sale on the market",
   "description_for_model": "Plugin for finding properties for sale. Use it whenever a user asks about real estate properties for sale on the market. This plugin can be used to search for properties in a particular city, and with a given number of bedrooms, bathrooms, and amenities.",
   "capabilities": {
@@ -228,7 +229,7 @@
     {
       "type": "OpenApi",
       "auth": {
-        "type": "none"
+        "type": "None"
       },
       "run_for_functions": [
         "getListings",
@@ -241,6 +242,9 @@
     },
     {
       "type": "LocalPlugin",
+      "auth": {
+        "type": "None"
+      },
       "run_for_functions": [
         "FillColor"
       ],
@@ -251,7 +255,7 @@
     {
       "type": "RemoteMCPServer",
       "auth": {
-        "type": "none"
+        "type": "None"
       },
       "run_for_functions": [
         "getWeather"
