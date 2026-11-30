@@ -12,7 +12,7 @@ ms.topic: reference
 # API and MCP plugin manifest schema 2.4 for Microsoft 365 Copilot
 
 > [!NOTE]
-> This schema describes API and MCP plugins that provide actions to a declarative agent. It isn't the Microsoft 365 app manifest for the installable plugin package. See [Plugins and declarative agent actions](/plugins/plugins-overview#plugins-and-declarative-agent-actions) for the manifest relationship. To assemble the installable package, see [Package your plugin](/plugins/package-plugin).
+> This schema describes API and MCP plugins that provide actions to a declarative agent. It isn't the Microsoft 365 app manifest for the installable plugin package. See [Plugins and declarative agent actions](/plugins/overview#plugins-and-declarative-agent-actions) for the manifest relationship. To assemble the installable package, see [Package your plugin](/plugins/package-plugin).
 
 API and MCP plugins enable declarative agents in Microsoft 365 Copilot to interact with MCP servers or REST APIs described by an [OpenAPI description](https://www.openapis.org/what-is-openapi). A plugin includes a plugin manifest file that provides metadata about the plugin, such as the plugin's name, description, and version. The plugin manifest also includes information about the plugin's capabilities, such as the MCP tools or APIs it supports and the operations it can perform.
 

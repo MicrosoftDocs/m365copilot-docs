@@ -2,7 +2,7 @@
   "redirections": [
     {
       "source_path_from_root": "/docs/agents-are-apps.md",
-      "redirect_url": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "redirect_url": "/microsoft-365/copilot/extensibility/overview",
       "redirect_document_id": false
     },
     {

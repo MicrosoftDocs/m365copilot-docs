@@ -12,7 +12,7 @@ ms.topic: reference
 # API plugin manifest schema 2.3 for Microsoft 365 Copilot
 
 > [!NOTE]
-> This schema describes an API plugin that provides actions to a declarative agent. It isn't the Microsoft 365 app manifest for the installable plugin package. See [Plugins and declarative agent actions](/plugins/plugins-overview#plugins-and-declarative-agent-actions) for the manifest relationship.
+> This schema describes an API plugin that provides actions to a declarative agent. It isn't the Microsoft 365 app manifest for the installable plugin package. See [Plugins and declarative agent actions](/plugins/overview#plugins-and-declarative-agent-actions) for the manifest relationship.
 
 API plugins enable Microsoft 365 Copilot to interact with REST APIs described by an [OpenAPI description](https://www.openapis.org/what-is-openapi). The OpenAPI description in an API plugin describes the REST APIs that Copilot can interact with. In addition, an API plugin includes a plugin manifest file that provides metadata about the plugin, such as the plugin's name, description, and version. The plugin manifest also includes information about the plugin's capabilities, such as the APIs it supports and the operations it can perform.
 

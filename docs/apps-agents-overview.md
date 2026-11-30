@@ -15,7 +15,7 @@ Use APIs when people interact with an application that you host and operate. Thi
 
 This is the **Build Copilot into your own app** path: build Copilot capabilities into an app you own with APIs, SDKs, Microsoft Graph and Work IQ app guidance. You finish with a choice of services, runtime, hosting, and application lifecycle.
 
-To package supported skills, tools, and agents for Copilot instead, follow the [plugin path](/plugins/plugins-overview). A custom engine agent's orchestration, hosting, and runtime belong on this app path, even when the solution also has separately packaged capabilities.
+To package supported skills, tools, and agents for Copilot instead, follow the [plugin path](/plugins/overview). A custom engine agent's orchestration, hosting, and runtime belong on this app path, even when the solution also has separately packaged capabilities.
 
 ## Choose an approach
 
