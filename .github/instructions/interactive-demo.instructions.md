@@ -18,6 +18,8 @@ Evaluate every new or substantially revised:
 
 Add a link only when the interactive demo covers the same product and reader task. If no matching experience exists, note the opportunity in the PR instead of linking to a generic or unrelated page.
 
+Don't add links to the retiring Copilot Chat API or Copilot Search and Retrieval API demo pages. Keep applicable Work IQ and general demo links.
+
 ## Choose the link type
 
 | Documentation context | Link type |
@@ -41,8 +43,6 @@ Common application routes and their `aka.ms` page encodings include:
 
 | Experience | Application route | `aka.ms` query |
 |---|---|---|
-| Copilot Chat API | `/copilot/chat-api` | `?page=%2Fcopilot%2Fchat-api` |
-| Copilot Search and Retrieval APIs | `/copilot/search-and-retrieval-api` | `?page=%2Fcopilot%2Fsearch-and-retrieval-api` |
 | Work IQ REST API | `/work-iq/rest-api` | `?page=%2Fwork-iq%2Frest-api` |
 | Work IQ A2A | `/work-iq/a2a` | `?page=%2Fwork-iq%2Fa2a` |
 | Work IQ MCP | `/work-iq/mcp` | `?page=%2Fwork-iq%2Fmcp` |
