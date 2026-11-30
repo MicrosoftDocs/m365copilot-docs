@@ -27,7 +27,7 @@ Before building a new plugin, browse the [Copilot Plugin Catalog](https://aka.ms
 | Who it's for | Builders extending supported Copilot experiences | Developers who own and operate the application experience or agent runtime |
 | What you build | A plugin that brings supported skills, tools, and agents into Copilot | An app that calls APIs or uses SDKs for Microsoft 365 work context and Copilot capabilities |
 | Distribution | Plugin registry distribution for your organization, or an eligible public submission through Partner Center and Microsoft Marketplace | The deployment and distribution channel for your own application platform |
-| Where to start | [Microsoft plugins hub](/plugins), then [What is a plugin?](/plugins/plugins-overview) | [Build Copilot-powered apps](apps-agents-overview.md) |
+| Where to start | [Microsoft plugins hub](/plugins), then [What is a plugin?](/plugins/overview) | [Build Copilot-powered apps](apps-agents-overview.md) |
 | Next | [Plan your plugin](/plugins/planning-guide) | Select the APIs, SDKs, runtime, and hosting model on the app path |
 
 ## Build a plugin

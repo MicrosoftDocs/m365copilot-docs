@@ -761,7 +761,7 @@ The depends on object contains the following properties.
 
 ### Actions object
 
-Each object in the optional `actions` array identifies an API or MCP plugin that provides actions to this agent, not an independently available plugin package. An action object can reference an API or MCP plugin manifest file using the `id` and `file` properties, or inline the plugin manifest object. For the manifest relationship, see [Plugins and declarative agent actions](/plugins/plugins-overview#plugins-and-declarative-agent-actions).
+Each object in the optional `actions` array identifies an API or MCP plugin that provides actions to this agent, not an independently available plugin package. An action object can reference an API or MCP plugin manifest file using the `id` and `file` properties, or inline the plugin manifest object. For the manifest relationship, see [Plugins and declarative agent actions](/plugins/overview#plugins-and-declarative-agent-actions).
 
 The following table describes the properties for a referenced action object.
 
