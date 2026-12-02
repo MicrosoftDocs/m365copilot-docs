@@ -26,7 +26,7 @@ landingContent:
           - text: Compare plugins and Copilot-powered apps
             url: overview.md
           - text: Browse the Copilot Plugin Catalog
-            url: https://aka.ms/CopilotPluginCatalog
+            url: https://aka.ms/plugins
       - linkListType: how-to-guide
         links:
           - text: Plan your plugin

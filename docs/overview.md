@@ -18,7 +18,7 @@ Choose the path that matches where people will use your solution. This article c
 - **Build a plugin:** Package skills, tools (MCP servers, connectors) and agents as a plugin, then publish it through the plugin registry.
 - **Build Copilot into your own app:** Build Copilot capabilities into an app you own with APIs, SDKs, Microsoft Graph and Work IQ app guidance.
 
-Before building a new plugin, browse the [Copilot Plugin Catalog](https://aka.ms/CopilotPluginCatalog) to see whether an existing plugin meets your needs.
+Before building a new plugin, browse the [Copilot Plugin Catalog](https://aka.ms/plugins) to see whether an existing plugin meets your needs.
 
 ## Compare the two paths
 
