@@ -4,7 +4,7 @@ description: Update a spendingPolicy object.
 author: DanielSaunders
 ms.author: dsaunders
 ms.topic: reference
-ms.date: 11/13/2026
+ms.date: 12/03/2026
 ms.localizationpriority: medium
 doc_type: apiPageType
 ---
@@ -28,7 +28,7 @@ Don't supply the server-managed properties `status`, `createdBy`, `createdDateTi
 |:---------------------------------------|:--------------------------------------------|:------------------------------|
 | Delegated (work or school account)     | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 | Delegated (personal Microsoft account) | Not supported.                              | Not supported.                |
-| Application                            | Not supported.                              | Not supported.                |
+| Application                            | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 
 ## HTTP request
 
