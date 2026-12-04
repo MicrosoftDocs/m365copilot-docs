@@ -5,7 +5,7 @@ author: DanielSaunders
 ms.author: dsaunders
 ms.topic: overview
 ms.localizationpriority: medium
-ms.date: 11/17/2026
+ms.date: 12/03/2026
 ---
 
 <!-- cSpell:ignore dsaunders -->
@@ -62,13 +62,15 @@ Use **User balance** for a user's current consumption allowance and **Usage repo
 
 ## Personas and roles
 
-Target personas include the AI Administrator and License Administrator for policy management; the FinOps/Global Reader and Billing Administrator for reads; and the Support/Helpdesk administrator for per-user diagnostics. For usage reports, target personas include the FinOps analyst and Billing Administrator for the service and funding reports, and the FinOps analyst and business unit (BU) lead for the user and group rankings. Creating a spending policy also requires the Billing Administrator or Global Administrator directory role at runtime.
+Target personas include the AI Administrator and License Administrator for policy management; the FinOps/Global Reader and Billing Administrator for reads; and the Support/Helpdesk administrator for per-user diagnostics. For usage reports, target personas include the FinOps analyst and Billing Administrator for the service and funding reports, and the FinOps analyst and business unit (BU) lead for the user and group rankings. With delegated access, only Billing Administrators and Global Administrators can create spending policies.
 
 Billing Administrators, Global Administrators, AI Administrators, Global Readers, and AI Readers can read credit requests. Global Administrators, Billing Administrators, and AI Administrators can approve or reject them.
 
 ## Permissions
 
-This API uses `CopilotCostManagement.Read.All` and the granular `CopilotCostManagement-*` permissions. The Graph permission model maps both delegated (work or school account) and application permissions to tenant credit balance, spending policy, settings, recipient, assignment, user balance, and usage report reads. Personal Microsoft accounts aren't supported. Choose the least privileged permission listed for each operation, and review [permission availability and authorization](#permission-availability-and-authorization) before relying on a mapping.
+This API uses `CopilotCostManagement.Read.All` and the granular `CopilotCostManagement-*` permissions. Both delegated (work or school account) and application permissions cover reads of tenant credit balances, spending policies, settings, recipients, group assignments, user balances, and usage reports. Personal Microsoft accounts aren't supported. Choose the least privileged permission listed for each operation, and review [permission availability and authorization](#permission-availability-and-authorization) before relying on a mapping.
+
+Application permissions also cover creating and updating spending policies and their service settings, updating and deleting alert settings, and adding and removing alert recipients and group assignments. Deleting a spending policy and working with credit requests require delegated access.
 
 `CopilotCostManagement.Read.All` is the broadest read permission. It's a higher privileged alternative to the granular permissions on covered GET operations, except for the tenant credit balance operation, where it's the least privileged permission. It doesn't authorize POST, PATCH, or DELETE operations and doesn't cover credit requests. Read the operation's permission table rather than assuming that every Cost Management endpoint accepts it.
 
@@ -94,9 +96,9 @@ Consent doesn't replace API authorization. Delegated calls must still pass the a
 | `CopilotCostManagement.Read.All`                | Read the tenant credit balance snapshot, spending policies and their settings, alert recipients, group assignments, named-user balances and service balances, and all usage reports. The Graph model maps these reads for delegated and application access, subject to the availability and authorization requirements. Doesn't cover credit requests or writes. |
 | `CopilotCostManagement-Reports.Read.All`        | Read aggregate service and funding usage reports.                               |
 | `CopilotCostManagement-Policy.Read.All`         | Read spending policies, per-service settings, alert thresholds, and recipients. |
-| `CopilotCostManagement-Policy.ReadWrite.All`    | Create, update, and delete policies, service settings, alerts, and recipients.  |
+| `CopilotCostManagement-Policy.ReadWrite.All`    | Create, update, and delete spending policies; create and update service settings; update and delete alert settings; and add and remove alert recipients. |
 | `CopilotCostManagement-Assignment.Read.All`     | Read a policy's group audience.                                                 |
-| `CopilotCostManagement-Assignment.ReadWrite.All` | Add and remove a policy's group audience.                                       |
+| `CopilotCostManagement-Assignment.ReadWrite.All` | Read, add, and remove a policy's group assignments.                              |
 | `CopilotCostManagement-UserData.Read.All`       | Read a named user's balance diagnostics, including consumption and the selected `spendingPolicyId`. Also read user and group usage records and raw per-user usage detail, including services, sessions, native session identifiers, and first and last activity timestamps. |
 | `CopilotCostManagement-CreditReq.Read.All`      | Read credit requests.                                                           |
 | `CopilotCostManagement-CreditReq.ReadWrite.All` | Read credit requests and approve or reject them.                                |
