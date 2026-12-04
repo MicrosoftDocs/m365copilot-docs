@@ -4,7 +4,7 @@ description: Create a new spendingPolicy object.
 author: DanielSaunders
 ms.author: dsaunders
 ms.topic: reference
-ms.date: 11/17/2026
+ms.date: 12/03/2026
 ms.localizationpriority: medium
 doc_type: apiPageType
 ---
@@ -21,7 +21,7 @@ Create a new [spendingPolicy](resources/spendingpolicy.md) object. Because `spen
 A new policy is created `disabled`. For a group-scoped policy, follow the safe-create sequence: create the policy disabled, link its audience with [Add assigned group](selectedgroupsspendingpolicy-post-assignedgroups.md), and let the service enable it once its requirements are satisfied.
 
 > [!NOTE]
-> At runtime, creating a policy also requires the Billing Administrator or Global Administrator directory role.
+> For delegated access, the signed-in user must have the Billing Administrator or Global Administrator directory role. Application calls must pass the [application authorization checks](overview.md#permission-availability-and-authorization).
 
 ## Permissions
 
@@ -31,9 +31,9 @@ A new policy is created `disabled`. For a group-scoped policy, follow the safe-c
 |:---------------------------------------|:--------------------------------------------|:------------------------------|
 | Delegated (work or school account)     | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 | Delegated (personal Microsoft account) | Not supported.                              | Not supported.                |
-| Application                            | Not supported.                              | Not supported.                |
+| Application                            | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 
-Creating a policy without an initial audience (`assignedGroups` omitted or empty) requires only `CopilotCostManagement-Policy.ReadWrite.All`. Supplying a nonempty `assignedGroups` collection at creation additionally requires `CopilotCostManagement-Assignment.ReadWrite.All`. These permission requirements are separate from the directory-role requirement noted earlier in this article.
+For both access types, creating a policy without an initial audience (`assignedGroups` omitted or empty) requires only `CopilotCostManagement-Policy.ReadWrite.All`. Supplying a nonempty `assignedGroups` collection at creation also requires `CopilotCostManagement-Assignment.ReadWrite.All`. These permissions don't replace the authorization checks noted earlier in this article.
 
 ## HTTP request
 

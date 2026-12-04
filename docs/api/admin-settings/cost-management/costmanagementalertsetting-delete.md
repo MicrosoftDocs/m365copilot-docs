@@ -4,7 +4,7 @@ description: Delete a costManagementAlertSetting object.
 author: DanielSaunders
 ms.author: dsaunders
 ms.topic: reference
-ms.date: 10/02/2026
+ms.date: 12/03/2026
 ms.localizationpriority: medium
 doc_type: apiPageType
 ---
@@ -26,7 +26,7 @@ Delete the notify-only alert configuration for a spending policy, represented by
 |:---------------------------------------|:--------------------------------------------|:------------------------------|
 | Delegated (work or school account)     | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 | Delegated (personal Microsoft account) | Not supported.                              | Not supported.                |
-| Application                            | Not supported.                              | Not supported.                |
+| Application                            | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 
 ## HTTP request
 

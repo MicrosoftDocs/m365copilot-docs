@@ -4,7 +4,7 @@ description: Create or update a costManagementAlertSetting object.
 author: DanielSaunders
 ms.author: dsaunders
 ms.topic: reference
-ms.date: 10/02/2026
+ms.date: 12/03/2026
 ms.localizationpriority: medium
 doc_type: apiPageType
 ---
@@ -28,7 +28,7 @@ Enabling alerting while no recipient is linked is refused with a `400 alertRecip
 |:---------------------------------------|:--------------------------------------------|:------------------------------|
 | Delegated (work or school account)     | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 | Delegated (personal Microsoft account) | Not supported.                              | Not supported.                |
-| Application                            | Not supported.                              | Not supported.                |
+| Application                            | CopilotCostManagement-Policy.ReadWrite.All  | Not supported.                |
 
 ## HTTP request
 
