@@ -126,6 +126,7 @@ Content-type: application/json
   "contentCorrelationId": "bc842d7a-2f6e-4b18-a1c7-73ef91d5c8e3",
   "createdDateTime": "2024-05-27T08:17:10.7261294Z",
   "endDateTime": "2024-05-27T08:32:10.7261294Z",
+  "recapUrl": "https://teams.microsoft.com/l/meetingrecap?driveId=b%21jdy2...&contentCorrelationId=bc842d7a-2f6e-4b18-a1c7-73ef91d5c8e3&recapType=ODSPTranscript",
   "meetingNotes": [
     {
       "title": "Introducing Project Objectives and Key Stakeholders",
@@ -202,6 +203,7 @@ Content-type: application/json
   "contentCorrelationId": "bc842d7a-2f6e-4b18-a1c7-73ef91d5c8e3",
   "createdDateTime": "2024-05-27T08:17:10.7261294Z",
   "endDateTime": "2024-05-27T08:32:10.7261294Z",
+  "recapUrl": "https://teams.microsoft.com/l/meetingrecap?driveId=b%21jdy2...&contentCorrelationId=bc842d7a-2f6e-4b18-a1c7-73ef91d5c8e3&recapType=ODSPTranscript",
   "meetingNotes": [
     {
       "title": "Introducing Project Objectives and Key Stakeholders",
