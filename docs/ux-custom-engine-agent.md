@@ -44,15 +44,15 @@ Citations are references to the sources of information used by the agent to gene
 
 :::image type="content" source="assets/images/agent-ux/citations.png" alt-text="A screenshot of citations" border="false":::
 
-Citations are returned by the model, and you can interact them with Teams SDK. For more information, see [Citations](/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content#citations).
+Citations are returned by the model, and you can interact with them using the Teams SDK. For more information, see [Citations](/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content#citations).
 
 ## AI labels
 
-AI labels are automatically added to all agents' messages to indicate that Ai generated a response. This transparency helps users distinguish between AI-generated and human-generated content and fosters trust in agent responses. These labels are automatically added to AI-generated messages when you use the Teams SDK.
+AI labels are automatically added to all agents' messages to indicate that AI generated a response. This transparency helps users distinguish between AI-generated and human-generated content and fosters trust in agent responses. These labels are automatically added to AI-generated messages when you use the Teams SDK.
 
 :::image type="content" source="assets/images/agent-ux/ai-labels.png" alt-text="A screenshot of AI labels" border="false":::
 
-For more information, see [Enhance AI-generated messages](/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content#sensitivity-label?context=/microsoft-365/copilot/extensibility/context).
+For more information, see [Enhance AI-generated messages](/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content?context=/microsoft-365/copilot/extensibility/context#sensitivity-label).
 
 ## Feedback loop
 
@@ -60,7 +60,7 @@ Feedback loops are mechanisms that allow users to provide feedback on an agent's
 
 :::image type="content" source="assets/images/agent-ux/feedback.png" alt-text="A screenshot of feedback loop" border="false":::
 
-For more information, see [Feedback buttons](/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content#feedback-buttons?context=/microsoft-365/copilot/extensibility/context).
+For more information, see [Feedback buttons](/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content?context=/microsoft-365/copilot/extensibility/context#feedback-buttons).
 
 ## Asynchronous patterns
 
