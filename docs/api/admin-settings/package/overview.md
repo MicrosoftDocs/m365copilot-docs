@@ -5,7 +5,7 @@ author: pomuth
 ms.author: pomuth
 ms.topic: overview
 ms.localizationpriority: high
-ms.date: 11/13/2026
+ms.date: 12/16/2026
 ---
 
 <!-- cSpell: ignore pomuth -->
@@ -60,6 +60,8 @@ The beta publication operation returns a workflow result rather than an updated 
 |-----------------------------------------------------------------------------|------------------------------------------------------|------------------------------------------------------|
 | [List packages](copilotpackages-list.md)                                    | GET `/copilot/admin/catalog/packages`                | Get the agents in the organization, and optionally tools such as plugins, MCP servers, and skills. |
 | [Get package details](copilotpackagedetail-get.md)                          | GET `/copilot/admin/catalog/packages/{id}`           | Get detailed metadata for a specific agent or tool.  |
+| [Get user activity for a package](copilotpackagedetail-agentusage.md) (preview) | GET `/copilot/admin/catalog/packages/{id}/agentUsage` | Get a page of user activity for one package. |
+| [Get agents used by a reporting user](copilotpackagedetail-agentusage.md) (preview) | GET `/copilot/admin/catalog/packages/agentUsage?userid={reportingUserId}` | Get unpaged agent activity for one reporting user. |
 | [Update package](copilotpackagedetail-update.md) (preview)                  | PATCH `/copilot/admin/catalog/packages/{id}`         | Update package metadata.                             |
 | [Block](copilotpackage-block.md) (preview)                                  | POST `/copilot/admin/catalog/packages/{id}/block`    | Block a package to prevent its usage.                |
 | [Unblock](copilotpackage-unblock.md) (preview)                              | POST `/copilot/admin/catalog/packages/{id}/unblock`  | Unblock a package to allow its usage.                |
@@ -77,6 +79,12 @@ The beta publication operation returns a workflow result rather than an updated 
 | [Restore](copilotpackage-restore.md) (reviewed beta contract) | POST `/copilot/admin/catalog/packages/{id}/restore` | Restore an eligible soft-deleted package; not unblock or deleted-item discovery. |
 | [Reject package title](copilotpackage-reject.md) (preview)                  | POST `/copilot/admin/catalog/packages/{packageId}/reject` | Reject a pending staged package title/version submission. |
 
+## Agent usage reports (preview)
+
+The two [agentUsage functions](copilotpackagedetail-agentusage.md) return typed, read-only reporting values: users who used one package, or agents used by one reporting user. They aren't directory relationships, package properties, or replacements for existing aggregate usage metrics.
+
+These functions are available in beta only. For package reports, follow `users@odata.nextLink` to retrieve subsequent pages. Clients can also use `nextPageToken` for compatibility.
+
 ## Resources
 
 - [copilotPackage resource](resources/copilotpackage.md)
@@ -87,6 +95,9 @@ The beta publication operation returns a workflow result rather than an updated 
 - [copilotPackagePublishResult complex type](resources/copilotpackagepublishresult.md) (beta)
 - [copilotPackageRequestMetadata complex type](resources/copilotpackagerequestmetadata.md) (beta)
 - [copilotPackageActivationResult complex type](resources/copilotpackageactivationresult.md) (reviewed beta contract)
+- [copilotUsageReport abstract complex type](resources/copilotusagereport.md) (preview)
+- [copilotAgentUserUsageReport complex type](resources/copilotagentuserusagereport.md) (preview)
+- [copilotUserAgentUsageReport complex type](resources/copilotuseragentusagereport.md) (preview)
 
 ## Related content
 
