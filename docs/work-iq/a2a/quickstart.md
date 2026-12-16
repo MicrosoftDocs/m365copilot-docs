@@ -5,7 +5,7 @@ author: MSFTgraph-sorceress
 ms.author: hstoffels
 ms.topic: quickstart
 ms.localizationpriority: medium
-ms.date: 08/20/2026
+ms.date: 12/01/2026
 ---
 
 # Work IQ A2A quickstart
@@ -244,6 +244,10 @@ To maintain conversation state, pass the `contextId` from the previous response 
   }
 }
 ```
+
+### Handle a task that needs user interaction
+
+A task can pause for connected-service sign-in, action confirmation, or additional input. Handle `TASK_STATE_AUTH_REQUIRED` and `TASK_STATE_INPUT_REQUIRED` rather than treating every response as a completed answer. See [Handle authentication and input requests](handle-task-interactions.md) for response examples and same-task continuation.
 
 ### Key protocol details (A2A v1.0)
 

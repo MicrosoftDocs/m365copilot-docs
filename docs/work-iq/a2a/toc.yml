@@ -3,3 +3,5 @@ items:
   href: overview.md
 - name: Quickstart
   href: quickstart.md
+- name: Handle authentication and input requests
+  href: handle-task-interactions.md
