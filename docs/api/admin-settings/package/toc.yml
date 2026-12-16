@@ -25,7 +25,7 @@ items:
       href: copilotpackage-approve.md
     - name: Activate template (preview)
       href: copilotpackageactivationresult-activate.md
-    - name: Restore (preview)
+    - name: Restore
       href: copilotpackage-restore.md
     - name: Agent usage reports (preview)
       href: copilotpackagedetail-agentusage.md
