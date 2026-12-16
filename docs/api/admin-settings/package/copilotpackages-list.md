@@ -6,7 +6,7 @@ ms.author: pomuth
 ms.topic: reference
 doc_type: apiPageType
 ms.localizationpriority: high
-ms.date: 10/30/2026
+ms.date: 12/11/2026
 zone_pivot_groups: graph-api-versions
 ---
 
@@ -73,6 +73,36 @@ This method supports the `$filter` [OData query parameter](/graph/query-paramete
 | `platform`             | string   | Filter by platform (`Copilot Studio`, `Microsoft 365 Copilot Agent Builder`)   |
 | `requestStatus`        | [copilotPackageRequestStatus](resources/copilotpackage.md#copilotpackagerequeststatus-enumeration) | Filter by request status, using `pending` (see [Filter by request properties](#filter-by-request-properties)) |
 | `requestType`          | [copilotPackageRequestType](resources/copilotpackage.md#copilotpackagerequesttype-enumeration) | Filter by the kind of request (see [Filter by request properties](#filter-by-request-properties)) |
+
+#### Filter by availability category
+
+Use `catalogStatus` to filter by the **Available**, **Blocked**, **Not available**, **Draft**, and **Not activated** categories in the Microsoft 365 admin center Registry. These categories describe catalog packages, not the status of a user's request for a package.
+
+| Property | Type | Supported filter |
+|:---------|:-----|:-----------------|
+| `catalogStatus` | [copilotPackageStatusCategory](resources/copilotpackage.md#copilotpackagestatuscategory-enumeration) | One `eq` comparison with `available`, `blocked`, `notAvailable`, `draft`, or `notActivated`. |
+
+Use the camelCase enum members in requests, not the UI labels. You can use a quoted string literal or a namespace-qualified enum literal. For examples, see [List agents by availability category](#example-16-list-agents-by-availability-category).
+
+Blocking takes precedence over activation, activation takes precedence over draft status, and draft status takes precedence over user availability. For example, a blocked draft has category `blocked`, and a draft isn't classified as `notAvailable` just because it's available to no users.
+
+A package has a `null` category when there isn't enough catalog information to determine its category. Requested-package list results have a `null` category. On keyed package reads, request metadata doesn't clear a category determined from catalog information. A `null` category doesn't match any business category filter; missing data isn't the same as `notAvailable`.
+
+You can combine the category comparison with other supported catalog filters by using `and`. Other operators, repeated comparisons on `catalogStatus`, unrecognized category values, and combinations with `requestType`, `requestStatus`, or `requestState` return `400 Bad Request`. The property isn't sortable or writable.
+
+The enum is evolvable. You must include `Prefer: include-unknown-enum-members` when filtering on `blocked` or `notActivated`, which were added after `unknownFutureValue`; otherwise, the request returns `400 Bad Request`. The header also opts in to receiving their named values in responses. In a request that doesn't reference either new member, omitting the header represents those values as `unknownFutureValue`. The sentinel isn't a UI category or a replacement for `null`. Filtering on `unknownFutureValue` without the header selects these later members; with the header, none of the currently defined business members match that sentinel filter. For more information, see [Handling future members in evolvable enumerations](/graph/best-practices-concept#handling-future-members-in-evolvable-enumerations).
+
+#### Filter by requested-package state
+
+The `requestState` property corresponds to the combined **State** menu in the admin center Requests tab. It's distinct from the Registry `catalogStatus`, the request kind `requestType`, and the request lifecycle `requestStatus`. It describes one pending requested package, not an individual user's request or a history of approved and rejected requests.
+
+Use one `eq` comparison with a member of [copilotPackageRequestState](resources/copilotpackage.md#copilotpackagerequeststate-enumeration): `pendingReview`, `pendingActivate`, `pendingUpdate`, `allowUserToInstall`, `blocked`, `notAvailable`, `available`, `allUsers`, or `someUsers`. **All users** maps to `allUsers`, not `available`. **Available** is the fallback state when no more specific state applies; it doesn't promise availability to every user.
+
+A `requestState` filter alone selects the existing pending-request collection. You can combine it with one supported `requestType` comparison, `requestStatus eq 'pending'`, one `lastModifiedDateTime ge` bound, one `lastModifiedDateTime le` bound, and one supported `elementTypes/any` expression by using `and`. The existing request element-type rules below still apply. Use either a quoted member or the exact qualified form, such as `microsoft.graph.copilotPackageRequestState'pendingActivate'`.
+
+The filter doesn't expand the collection to include request history. `requestState` is `null` on ordinary catalog and keyed package reads, or when the requested package's state can't be determined. Filtering on its technical `unknownFutureValue` sentinel currently returns no matching states and never selects `null`.
+
+Repeated state comparisons, `null` literals, unsupported operators, and combinations with catalog filters such as `catalogStatus`, `supportedHosts`, or `platform` return `400 Bad Request`. The property isn't sortable or writable. As with other request filters, `$count` isn't supported, and an empty page can still include an `@odata.nextLink` that you must follow. For an example, see [List requested packages by state](#example-17-list-requested-packages-by-state).
 
 #### Filter by element type
 
@@ -150,7 +180,7 @@ The following aren't supported and return `400 Bad Request`:
 - The `or`, `ne`, and `contains` operators. You can use `or` only to join element type comparisons inside the `elementTypes/any` lambda.
 - `$count` with a request filter.
 
-The request properties aren't sortable.
+The request properties aren't sortable. This restriction also applies to `requestState`, even without a request filter.
 
 `requestType` and `requestStatus` are evolvable enumerations, so a later version of the service can return a member that your client doesn't recognize. For more information, see [Handling future members in evolvable enumerations](/graph/best-practices-concept#handling-future-members-in-evolvable-enumerations).
 
@@ -976,3 +1006,169 @@ Content-Type: application/json
   ]
 }
 ```
+
+#### Example 16: List agents by availability category
+
+##### Request
+
+The following examples select each availability category from the ordinary agent inventory.
+
+To list **Available** agents:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=catalogStatus eq 'available'
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=catalogStatus eq 'available'
+```
+
+:::zone-end
+
+To list **Draft** agents:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=catalogStatus eq 'draft'
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=catalogStatus eq 'draft'
+```
+
+:::zone-end
+
+To list **Not Available** agents:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=catalogStatus eq 'notAvailable'
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=catalogStatus eq 'notAvailable'
+```
+
+:::zone-end
+
+To list **Blocked** agents and receive the named category:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=catalogStatus eq 'blocked'
+Prefer: include-unknown-enum-members
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=catalogStatus eq 'blocked'
+Prefer: include-unknown-enum-members
+```
+
+:::zone-end
+
+To list **Not activated** agents and receive the named category:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=catalogStatus eq 'notActivated'
+Prefer: include-unknown-enum-members
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=catalogStatus eq 'notActivated'
+Prefer: include-unknown-enum-members
+```
+
+:::zone-end
+
+The following request uses a namespace-qualified enum literal and also filters by platform:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=catalogStatus eq microsoft.graph.copilotPackageStatusCategory'available' and platform eq 'Copilot Studio'
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=catalogStatus eq microsoft.graph.copilotPackageStatusCategory'available' and platform eq 'Copilot Studio'
+```
+
+:::zone-end
+
+##### Response
+
+A successful request returns `200 OK` and a collection of [copilotPackage](resources/copilotpackage.md) objects in the selected category. Filters on `blocked` and `notActivated` require `Prefer: include-unknown-enum-members`. Follow every `@odata.nextLink` exactly as returned, including after an empty page. For details, see [Paging a filtered collection](#paging-a-filtered-collection).
+
+#### Example 17: List requested packages by state
+
+##### Request
+
+The following example selects pending requested packages in the **Pending activate** state:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=requestState eq 'pendingActivate'
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=requestState eq 'pendingActivate'
+```
+
+:::zone-end
+
+The following example combines all six supported request-filter clauses:
+
+:::zone pivot="graph-v1"
+
+```http
+GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages?$filter=requestState eq microsoft.graph.copilotPackageRequestState'pendingActivate' and requestType eq 'activate' and requestStatus eq 'pending' and lastModifiedDateTime ge 2026-11-01T00:00:00Z and lastModifiedDateTime le 2026-11-30T23:59:59Z and elementTypes/any(e:e eq 'DeclarativeAgent')
+```
+
+:::zone-end
+
+:::zone pivot="graph-preview"
+
+```http
+GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages?$filter=requestState eq microsoft.graph.copilotPackageRequestState'pendingActivate' and requestType eq 'activate' and requestStatus eq 'pending' and lastModifiedDateTime ge 2026-11-01T00:00:00Z and lastModifiedDateTime le 2026-11-30T23:59:59Z and elementTypes/any(e:e eq 'DeclarativeAgent')
+```
+
+:::zone-end
+
+##### Response
+
+A successful request returns `200 OK`. Each matching requested package has `requestState` equal to `pendingActivate` and `requestStatus` equal to `pending`; its Registry `catalogStatus` is `null`. These examples don't return approved or rejected request history. Continue following `@odata.nextLink` until it's absent, even when a page contains no matches.
