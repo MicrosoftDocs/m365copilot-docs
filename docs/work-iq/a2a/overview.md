@@ -5,7 +5,7 @@ author: jasonjoh
 ms.author: jasonjoh
 ms.topic: overview
 ms.localizationpriority: medium
-ms.date: 08/20/2026
+ms.date: 12/01/2026
 ---
 
 <!-- markdownlint-disable MD024 -->
@@ -175,6 +175,10 @@ Pass the `contextId` from the previous response in the next message:
 }
 ```
 
+## User interaction
+
+Tasks can pause for sign-in, confirmation, or additional input. See [Handle authentication and input requests](handle-task-interactions.md) to recognize these states and resume the same task.
+
 ## Task management
 
 Work IQ supports the [GetTask](https://a2a-protocol.org/latest/specification/#313-get-task), [CancelTask](https://a2a-protocol.org/latest/specification/#315-cancel-task), and [SubscribeToTask](https://a2a-protocol.org/latest/specification/#316-subscribe-to-task) methods for managing tasks.
@@ -235,6 +239,7 @@ A2A-Version: 1.0
 
 ## Related content
 
+- [Handle authentication and input requests](handle-task-interactions.md)
 - [Work IQ A2A quickstart](quickstart.md)
 - [Work IQ API overview](../api-overview.md)
 - [Microsoft Work IQ APIs Terms of Use](/legal/work-iq-apis/terms-of-use?context=/microsoft-365/copilot/extensibility/context)

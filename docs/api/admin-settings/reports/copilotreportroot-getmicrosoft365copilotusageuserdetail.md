@@ -32,7 +32,15 @@ For more information about report views and names, see [Microsoft 365 reports - 
 > - Access audit data through Microsoft Purview Audit Log
 > - Export programmatically using `Search-UnifiedAuditLog` (PowerShell) or the Office 365 Management Activity API
 
+:::zone pivot="graph-v1"
 [!INCLUDE [national-cloud-support](../../includes/global-only.md)]
+:::zone-end
+
+:::zone pivot="graph-preview"
+[!INCLUDE [national-cloud-support](../../includes/global-us.md)]
+:::zone-end
+
+[!INCLUDE [version-support-differs](../../includes/version-support-differs.md)]
 
 ## Permissions
 

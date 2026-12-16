@@ -23,7 +23,15 @@ Get the aggregated number of active and enabled users of Microsoft 365 Copilot f
 
 For more information about report views and names, see [Microsoft 365 reports - Microsoft 365 Copilot usage](/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage). Copilot usage reports APIs are available as standard REST APIs under the Microsoft Graph namespace. For more information, see [Microsoft 365 Copilot APIs overview](../../../copilot-apis-overview.md).
 
+:::zone pivot="graph-v1"
 [!INCLUDE [national-cloud-support](../../includes/global-only.md)]
+:::zone-end
+
+:::zone pivot="graph-preview"
+[!INCLUDE [national-cloud-support](../../includes/global-us.md)]
+:::zone-end
+
+[!INCLUDE [version-support-differs](../../includes/version-support-differs.md)]
 
 ## Permissions
 
