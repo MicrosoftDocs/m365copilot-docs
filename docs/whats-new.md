@@ -4,7 +4,7 @@ description: Find out what's new in Microsoft 365 Copilot extensibility, includi
 author: lauragra
 ms.author: jasonjoh
 ms.localizationpriority: medium
-ms.date: 12/11/2026
+ms.date: 12/16/2026
 ms.topic: overview
 ---
 
@@ -18,6 +18,12 @@ As a developer, you can extend, enrich, and customize [Microsoft 365 Copilot](/m
 For the latest information, announcements, and news about preview and generally available (GA) features, follow the [Microsoft 365 Copilot developer blog](https://devblogs.microsoft.com/microsoft365dev/category/microsoft-365-copilot/).
 
 ## December 2026
+
+### Copilot package agent usage reports (preview)
+
+Administrators can use the [agentUsage functions](api/admin-settings/package/copilotpackagedetail-agentusage.md) to get user activity for one Copilot package or agent activity for one reporting user. The reports include activity counts and reporting windows, distinguish unavailable counts from measured zero, and support optional user names in package reports.
+
+These functions are available in beta only.
 
 ### Copilot package restore
 

@@ -6,7 +6,7 @@ ms.author: pomuth
 ms.topic: reference
 doc_type: resourcePageType
 ms.localizationpriority: high
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 zone_pivot_groups: graph-api-versions
 ---
 
@@ -48,6 +48,8 @@ Extended entity that inherits from [copilotPackage](copilotpackage.md) and provi
 | [Approve](../copilotpackage-approve.md) | None | Reviewed beta contract for one individual request, using its identifier and stored version. |
 | [Activate](../copilotpackageactivationresult-activate.md) | [copilotPackageActivationResult](copilotpackageactivationresult.md) | Reviewed native template activation for a manager audience, not individual approval. |
 | [Restore](../copilotpackage-restore.md) | None | Reviewed beta contract to restore an eligible soft-deleted package. |
+| [Get user activity for a package](../copilotpackagedetail-agentusage.md#example-1-get-user-activity-for-one-package) | [copilotAgentUserUsageReport](copilotagentuserusagereport.md) | Get a page of user activity for one package. |
+| [Get agents used by a reporting user](../copilotpackagedetail-agentusage.md#example-3-get-agents-used-by-a-reporting-user) | [copilotUserAgentUsageReport](copilotuseragentusagereport.md) | Get unpaged agent activity for one reporting user. |
 
 :::zone-end
 
