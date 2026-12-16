@@ -25,8 +25,10 @@ items:
       href: copilotpackage-approve.md
     - name: Activate template (preview)
       href: copilotpackageactivationresult-activate.md
-    - name: Restore (preview)
+    - name: Restore
       href: copilotpackage-restore.md
+    - name: Agent usage reports (preview)
+      href: copilotpackagedetail-agentusage.md
 - name: Copilot package policy template (preview)
   items:
     - name: Copilot package policy template
@@ -49,6 +51,18 @@ items:
       href: copilotpackagepolicydefinition-list.md
 - name: Complex types
   items:
+    - name: Copilot usage report (preview)
+      href: resources/copilotusagereport.md
+    - name: Copilot agent user usage report (preview)
+      href: resources/copilotagentuserusagereport.md
+    - name: Copilot user agent usage report (preview)
+      href: resources/copilotuseragentusagereport.md
+    - name: Copilot usage user (preview)
+      href: resources/copilotusageuser.md
+    - name: Copilot usage agent (preview)
+      href: resources/copilotusageagent.md
+    - name: Copilot usage metric (preview)
+      href: resources/copilotusagemetric.md
     - name: Copilot package
       href: resources/copilotpackage.md
     - name: Copilot package update response
