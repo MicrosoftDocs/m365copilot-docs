@@ -12,7 +12,7 @@ ms.date: 11/10/2026
 
 This article provides links to code samples to help you develop Copilot extensibility solutions, including agents, Microsoft 365 Copilot connectors, and plugins.
 
-Looking for available plugins rather than development samples? Browse the [Copilot Plugin Catalog](https://aka.ms/CopilotPluginCatalog), a public registry of available plugins.
+Looking for available plugins rather than development samples? Browse the [Copilot Plugin Catalog](https://aka.ms/plugins), a public registry of available plugins.
 
 ## Declarative agent samples
 
