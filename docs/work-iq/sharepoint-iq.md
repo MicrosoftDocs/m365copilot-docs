@@ -5,17 +5,25 @@ author: patrick-rodgers
 ms.author: patrodg
 ms.topic: overview
 ms.localizationpriority: medium
-ms.date: 10/30/2026
+ms.date: 12/16/2026
 ---
 
 # SharePoint Tools for Work IQ
 
-By using SharePoint Tools in Work IQ, agents can work with SharePoint content and workflows. These tools offer the same capabilities as Copilot in SharePoint. Use these tools to build experiences that discover site content, work with OneDrive, organize files, maintain lists and document libraries, and manage collaboration workflows.
+By using SharePoint Tools in Work IQ, agents can work with SharePoint content and workflows. These tools offer the same capabilities as Copilot in SharePoint. Use these tools to build experiences that discover site content, read and understand documents, work with OneDrive, organize files, maintain lists and document libraries, and manage collaboration workflows.
 
 > [!NOTE]
 > The SharePoint Tools are available in public preview.
 
 Work IQ exposes SharePoint Tools through resource paths under `/sharepoint`. Agents use the Work IQ MCP interface to discover available paths and inspect their schemas, rather than loading a separate catalog of SharePoint-specific tools. For more information about this model, see [Work IQ MCP entity model](mcp/entity-model.md).
+
+## Document understanding
+
+SharePoint Tools in Work IQ return document content that's ready for AI reasoning. An agent can read a whole document as structured text, read specific pages, navigate by the document's outline, or search within one or more files for the passages that answer a question. For visual content such as charts, diagrams, and slide layouts, agents can retrieve embedded images or a rendered image of each page.
+
+These capabilities are read-only, so `WorkIQ.Read` is enough to use them. They run with the signed-in user's existing permissions, so agents receive only content the user is allowed to see. Files protected by encryption can't be read, so agents don't receive content from encrypted files.
+
+The same licensing and billing requirements apply to SharePoint Tools and document understanding. For details, see [Licensing requirements](api-overview.md#licensing-requirements).
 
 ## Permissions and path visibility
 
@@ -44,6 +52,7 @@ The exact paths and parameters that Work IQ exposes for SharePoint Tools evolve 
 | Scenario | Capabilities |
 | --- | --- |
 | Find and understand site content | Search site content, discover lists and libraries, and inspect their settings, columns, content types, and views. |
+| Read and understand documents | Read a file as clean, structured text that keeps headings, lists, and tables, or read only the pages you need. Get a document's outline to navigate long files, find the passages most relevant to a question across one or more files, and retrieve embedded images or rendered page images for charts, diagrams, and layout. Agents work with content that SharePoint already processed, with no need to download and parse the original file. |
 | Organize files and folders | Create folders; copy, move, rename, and recycle files and folders; create shortcuts; change folder colors; and archive or reactivate library content. |
 | Prepare file transfers | Obtain download instructions and upload-session details, including resumable upload sessions. File-transfer preparation doesn't transfer the file bytes. |
 | Maintain list data | Create, update, and delete list items, including batch changes. Resolve people, lookup values, and managed metadata into the values needed for list fields. |
