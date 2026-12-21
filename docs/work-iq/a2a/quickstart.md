@@ -79,7 +79,7 @@ The **WorkIQAgent.Ask** permission lets the app, on behalf of the signed-in user
 1. Add the **WorkIQAgent.Ask** delegated permission and grant consent.
 
     > [!NOTE]
-    > `dcc1f02-fc51-4226-8753-f668596af7f7` is the Work IQ application ID, and `0b1715fd-f4bf-4c63-b16d-5be31f9847c2` is the scope ID for **WorkIQAgent.Ask**.
+    > `fdcc1f02-fc51-4226-8753-f668596af7f7` is the Work IQ application ID, and `0b1715fd-f4bf-4c63-b16d-5be31f9847c2` is the scope ID for **WorkIQAgent.Ask**.
 
     ```azurecli
     az ad app permission add --id $APP_ID \
