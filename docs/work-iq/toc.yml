@@ -19,6 +19,8 @@ items:
   href: real-time-transcripts.md
 - name: SharePoint Tools (preview)
   href: sharepoint-iq.md
+- name: People Tools
+  href: people-iq.md
 - name: Office Document Tools (preview)
   href: office-agent-iq.md
 - name: Copilot Pages Tools (preview)
